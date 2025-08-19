@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's SOS App - Safety First</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1><i class="fas fa-shield-alt"></i> Women's SOS App</h1>
+            <p>Your safety is our priority</p>
+        </header>
+
+        <!-- Main SOS Button -->
+        <div class="sos-section">
+            <button id="sosButton" class="sos-button">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>SOS</span>
+            </button>
+            <p class="sos-hint">Tap or say "Hey Safety" to activate</p>
+        </div>
+
+        <!-- Voice Activation Status -->
+        <div class="voice-status">
+            <div id="voiceIndicator" class="voice-indicator">
+                <i class="fas fa-microphone"></i>
+                <span>Voice Recognition Active</span>
+            </div>
+            <button id="toggleVoice" class="toggle-voice-btn">Toggle Voice</button>
+        </div>
+
+        <!-- Emergency Actions -->
+        <div class="emergency-actions">
+            <h3>Emergency Actions</h3>
+            <div class="action-buttons">
+                <button id="fakeCallBtn" class="action-btn fake-call">
+                    <i class="fas fa-phone"></i>
+                    <span>Fake Call</span>
+                </button>
+                <button id="reportAreaBtn" class="action-btn report-area">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Report Unsafe Area</span>
+                </button>
+                <button id="viewHeatmapBtn" class="action-btn view-heatmap">
+                    <i class="fas fa-fire"></i>
+                    <span>View Heatmap</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Safety Tips -->
+        <div class="safety-tips">
+            <h3>Safety Tips</h3>
+            <div class="tips-container">
+                <div class="tip">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>Always share your location with trusted contacts</p>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>Trust your instincts - if something feels wrong, it probably is</p>
+                </div>
+                <div class="tip">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>Keep emergency contacts easily accessible</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="emergency-contacts">
+            <h3>Emergency Contacts</h3>
+            <div class="contacts-list">
+                <div class="contact">
+                    <i class="fas fa-phone"></i>
+                    <span>Police: 911</span>
+                </div>
+                <div class="contact">
+                    <i class="fas fa-phone"></i>
+                    <span>Women's Helpline: 1-800-799-7233</span>
+                </div>
+                <div class="contact">
+                    <i class="fas fa-phone"></i>
+                    <span>Emergency: 112</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Area Report -->
+        <div id="reportModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Report Unsafe Area</h3>
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="areaType">Type of Issue:</label>
+                        <select id="areaType" required>
+                            <option value="">Select issue type</option>
+                            <option value="harassment">Harassment</option>
+                            <option value="poor-lighting">Poor Lighting</option>
+                            <option value="isolated">Isolated Area</option>
+                            <option value="suspicious">Suspicious Activity</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <textarea id="description" placeholder="Describe the issue..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="severity">Severity Level:</label>
+                        <select id="severity" required>
+                            <option value="">Select severity</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Report</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal for Heatmap -->
+        <div id="heatmapModal" class="modal">
+            <div class="modal-content heatmap-modal">
+                <span class="close">&times;</span>
+                <h3>Unsafe Areas Heatmap</h3>
+                <div id="heatmap" class="heatmap-container"></div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-color low"></span>
+                        <span>Low Risk</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color medium"></span>
+                        <span>Medium Risk</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color high"></span>
+                        <span>High Risk</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color critical"></span>
+                        <span>Critical Risk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fake Call Modal -->
+        <div id="fakeCallModal" class="modal">
+            <div class="modal-content fake-call-modal">
+                <span class="close">&times;</span>
+                <div class="fake-call-content">
+                    <div class="call-header">
+                        <i class="fas fa-phone"></i>
+                        <h3>Incoming Call</h3>
+                    </div>
+                    <div class="caller-info">
+                        <span class="caller-name">Mom</span>
+                        <span class="caller-number">+1 (555) 123-4567</span>
+                    </div>
+                    <div class="call-actions">
+                        <button class="call-btn answer">
+                            <i class="fas fa-phone"></i>
+                            <span>Answer</span>
+                        </button>
+                        <button class="call-btn decline">
+                            <i class="fas fa-phone-slash"></i>
+                            <span>Decline</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOS Alert Modal -->
+        <div id="sosModal" class="modal sos-modal">
+            <div class="modal-content">
+                <div class="sos-alert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>EMERGENCY SOS ACTIVATED!</h2>
+                    <p>Emergency services have been notified</p>
+                    <div class="sos-actions">
+                        <button id="cancelSOS" class="cancel-sos-btn">Cancel SOS</button>
+                        <button id="confirmSOS" class="confirm-sos-btn">Confirm Emergency</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "sos-emergency-app",
+  "version": "1.0.0",
+  "description": "Emergency SOS mobile application prototype with voice activation and safety features",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "dev": "http-server -p 8000 -c-1 -o",
+    "build": "echo 'No build step required for static files'",
+    "deploy:netlify": "netlify deploy --prod --dir=.",
+    "deploy:vercel": "vercel --prod",
+    "test": "echo 'Open http://localhost:8000 in your browser to test'",
+    "lint": "echo 'No linting configured for this prototype'",
+    "format": "echo 'No formatting configured for this prototype'"
+  },
+  "keywords": [
+    "sos",
+    "emergency",
+    "safety",
+    "women-safety",
+    "pwa",
+    "voice-recognition",
+    "crash-detection",
+    "mobile-app"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "your-repository-url"
+  },
+  "bugs": {
+    "url": "your-repository-url/issues"
+  },
+  "homepage": "your-repository-url#readme"
+}
